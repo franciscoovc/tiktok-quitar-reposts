@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quitar Reposts · TikTok</title>
+<meta name="description" content="Quita en masa los reposts de tu perfil de TikTok desde el navegador.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔁</text></svg>">
+<style>
+  :root{--bg:#111;--panel:#1c1c1c;--panel2:#242424;--txt:#f2f2f2;--sub:#a8a8a8;--acc:#25f4ee;--acc2:#fe2c55;--ok:#2ecc71}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:64px 20px 80px}
+  .logo{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:56px}
+  .logo svg{width:72px;height:72px;flex:none}
+  .logo h1{margin:0;font:italic 700 34px/1.1 "Comic Sans MS","Segoe Print",cursive;letter-spacing:.5px}
+  .code{background:#fff;color:#111;border-radius:12px;padding:12px 14px 6px;overflow-x:auto;white-space:nowrap;
+    font:12px/1.6 Consolas,monospace;height:52px;margin:0 auto 28px;max-width:680px}
+  .code .s{color:#008a00}.code .k{color:#0033b3}
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto;width:320px;max-width:100%;
+    padding:20px;border:0;border-radius:40px;background:var(--panel);color:var(--txt);font-family:inherit;font-size:24px;line-height:1;cursor:pointer;
+    text-decoration:none;transition:background .15s,transform .1s}
+  .btn:hover{background:var(--panel2)}.btn:active{transform:scale(.98)}
+  .btn svg{width:28px;height:28px}
+  .btn.ok{background:#14361f;color:var(--ok)}
+  hr{border:0;border-top:1px solid #333;margin:48px 0 40px}
+  h2{text-align:center;font-size:28px;margin:0 0 10px}
+  .lead{text-align:center;color:var(--sub);margin:0 auto 24px;max-width:520px}
+  .steps{counter-reset:p;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:p;position:relative;background:var(--panel);border-radius:14px;padding:18px 20px 18px 70px;margin-bottom:12px}
+  .steps li::before{content:counter(p);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));color:#111;font-weight:700;display:grid;place-items:center}
+  .steps b{color:#fff}.steps p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  kbd{background:#2d2d2d;border:1px solid #444;border-bottom-width:3px;border-radius:6px;padding:1px 7px;font:13px Consolas,monospace;color:#fff}
+  code{background:#2d2d2d;border-radius:5px;padding:1px 6px;font:14px Consolas,monospace}
+  .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:12px;background:#333;margin-left:4px;vertical-align:2px}
+  .warn{background:#2a2110;border:1px solid #5c4515;color:#f1d18a;border-radius:12px;padding:14px 18px;font-size:14px;margin-top:28px}
+  .tabs{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
+  .tabs span{padding:6px 16px;border-radius:20px;background:var(--panel);color:var(--sub);font-size:14px}
+  .tabs span.on{background:var(--txt);color:#111;font-weight:600}
+  footer{text-align:center;color:#777;font-size:13px;margin-top:56px}
+  footer a{color:#9ad}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">
+    <svg viewBox="0 0 72 72" aria-hidden="true">
+      <circle cx="26" cy="20" r="12" fill="#2b2b2b"/><rect x="6" y="36" width="40" height="30" rx="15" fill="#2b2b2b"/>
+      <path d="M50 18h14m0 0-5-5m5 5-5 5M64 32H50m0 0 5-5m-5 5 5 5" stroke="var(--acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Quitar<br>Reposts</h1>
+  </div>
+
+  <div class="code" id="code">Cargando código…</div>
+
+  <button class="btn" id="copy">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg>
+    <span>Copiar código</span>
+  </button>
+
+  <hr>
+
+  <h2>O usa un Bookmarklet</h2>
+  <p class="lead">Arrastra este botón a tu barra de favoritos. Luego entra a la pestaña Reposts de tu perfil de TikTok y haz clic en él.</p>
+  <a class="btn" id="bm" href="#" onclick="event.preventDefault();alert('Arrástralo a tu barra de favoritos, no le des clic aquí.')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-5-7 5V3a1 1 0 0 1 1-1z"/></svg>
+    <span>Quitar reposts</span>
+  </a>
+
+  <hr>
+
+  <h2>Cómo usarlo</h2>
+  <div class="tabs"><span class="on">💻 PC / Escritorio</span><span title="Próximamente">📱 Móvil · pronto</span></div>
+
+  <ol class="steps">
+    <li><b>Copia el código</b> con el botón <b>Copiar código</b> de arriba.</li>
+    <li><b>Abre tu perfil de TikTok</b> en la PC, con tu sesión iniciada, y entra a la pestaña <b>Reposts</b> (también puede decir “Publicaciones compartidas”, con el ícono de dos flechas).
+      <p><code>https://www.tiktok.com/@TU_USUARIO</code></p></li>
+    <li><b>Abre la consola del navegador</b>
+      <p>Windows / Linux: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> &nbsp;·&nbsp; Mac: <kbd>⌘</kbd> + <kbd>⌥</kbd> + <kbd>J</kbd></p>
+      <p>Si Chrome no te deja pegar, escribe <code>allow pasting</code>, presiona <kbd>Enter</kbd> y vuelve a pegar.</p></li>
+    <li><b>Pega el código</b> y presiona <kbd>Enter</kbd>. Aparecerá el panel <b>Quitar reposts · TikTok</b> arriba a la derecha.</li>
+    <li><b>1 · Escanear</b> <span class="tag">automático</span>
+      <p>Pide tu lista de reposts a TikTok. Si no puede, baja sola por la pestaña y los junta de la página. Funciona con videos 🎬 y fotos 🖼️.</p></li>
+    <li><b>Prueba con 3</b>
+      <p>Presiona <b>Desmarcar</b>, marca solo 3, presiona <b>3 · Quitar seleccionados</b> y recarga para revisar que ya no estén.</p>
+      <p>Los que se quitan salen en verde como <b>quitado</b>. Algunos muestran “Post 123…” en lugar del nombre porque TikTok no da el usuario; dale clic para abrirlo.</p></li>
+    <li><b>Quita el resto</b>
+      <p>Presiona <b>Marcar todo</b> y luego <b>3 · Quitar seleccionados</b>. No recargues ni cierres la pestaña, y déjala visible para que no se haga más lento.</p></li>
+    <li><b>¿Se detuvo?</b> <span class="tag">progreso guardado</span>
+      <p>Si TikTok te limita, tu sesión expira o recargas, tu lista y tu avance quedan guardados. Vuelve a pegar el código y presiona <b>3 · Continuar</b>.</p>
+      <p>Si dice que <b>TikTok respondió OK pero no quitó</b>, el script se detiene solo para no gastar acciones: probablemente TikTok cambió algo.</p></li>
+  </ol>
+
+  <div class="warn">
+    ⚠️ Este proyecto no está afiliado a TikTok ni a ByteDance. Hace pausas para evitar bloqueos, pero automatizar acciones va contra sus términos y TikTok puede limitar tu cuenta temporalmente. Si el script se detiene por un límite, espera unas horas y repite los pasos. Úsalo bajo tu propio riesgo.
+  </div>
+
+  <footer>
+    Código abierto en <a href="https://github.com/franciscoovc/tiktok-quitar-reposts">GitHub</a> · Licencia MIT ·
+    Basado en <a href="https://github.com/bkovalev841-source/tiktok-unrepost">tiktok-unrepost</a> · Versión para Instagram: <a href="https://franciscoovc.github.io/instagram-quitar-compartidos/">Quitar Compartidos</a>
+  </footer>
+</main>
+
+<script>
+  const SCRIPT_URL = "tiktok-quitar-reposts.js";
+  let codigo = "";
+
+  const resaltar = t => t.slice(0, 600)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/("[^"\n]*"|'[^'\n]*')/g, '<span class="s">$1</span>')
+    .replace(/\b(const|let|function|async|await|return|if|for|new)\b/g, '<span class="k">$1</span>');
+
+  fetch(SCRIPT_URL, { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => {
+      codigo = t;
+      // Una sola línea para la vista previa (como la página original)
+      const compacto = t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s*\n\s*/g, " ").trim();
+      document.getElementById("code").innerHTML = resaltar(compacto);
+      const bm = document.getElementById("bm");
+      bm.href = "javascript:" + encodeURIComponent(t);
+    })
+    .catch(() => { document.getElementById("code").textContent = "No se pudo cargar el código. Descárgalo desde GitHub."; });
+
+  document.getElementById("copy").onclick = async e => {
+    const btn = e.currentTarget, span = btn.querySelector("span");
+    if (!codigo) return;
+    try { await navigator.clipboard.writeText(codigo); }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = codigo; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    btn.classList.add("ok"); span.textContent = "¡Copiado!";
+    setTimeout(() => { btn.classList.remove("ok"); span.textContent = "Copiar código"; }, 2000);
+  };
+</script>
+</body>
+</html>
